@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+node_modules/
+android/app/build/
+.pytest_cache/
+.coverage
+*.spec.bak
+.DS_Store
+release/
+packaging/android/android/
+packaging/android/.gradle/

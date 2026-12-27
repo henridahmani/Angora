@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agora — les IA réunies</title>
+  <meta name="description" content="Agora rassemble tes IA : locales ou en ligne, classées par thème, capables de travailler ensemble sur le même projet.">
+  <meta name="theme-color" content="#0b0c12">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <div id="offline-banner" class="offline-banner" hidden>
+    <span>📴 Hors ligne : les IA locales continuent de répondre, les IA en ligne attendront le réseau.</span>
+  </div>
+
+  <header class="topbar">
+    <button class="icon-btn only-mobile" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false"><svg class="ico"><use href="icons.svg#i-menu"></use></svg></button>
+    <a class="brand" href="#catalog" data-nav="catalog" aria-label="Agora, accueil">
+      <span class="brand-mark" aria-hidden="true"><svg class="ico ico-logo"><use href="icons.svg#i-logo"></use></svg></span>
+      <span class="brand-text"><strong>Agora</strong><small>les IA réunies</small></span>
+    </a>
+
+    <div class="search">
+      <span class="search-icon" aria-hidden="true"><svg class="ico"><use href="icons.svg#i-search"></use></svg></span>
+      <input id="search" type="search" autocomplete="off" placeholder="Chercher une IA (photo, vidéo, texte…)" aria-label="Rechercher une IA">
+    </div>
+
+    <div class="tools">
+      <button class="icon-btn" id="theme-btn" title="Passer en mode clair" aria-label="Changer de thème"><svg class="ico"><use href="icons.svg#i-moon"></use></svg></button>
+      <button class="icon-btn" id="loupe-btn" title="Mode loupe (Ctrl+L)" aria-pressed="false" aria-label="Activer le mode loupe"><svg class="ico"><use href="icons.svg#i-search"></use></svg></button>
+      <div class="zoom-group" role="group" aria-label="Taille du texte">
+        <button class="icon-btn" id="zoom-out" title="Réduire le texte" aria-label="Réduire le texte">A−</button>
+        <button class="icon-btn" id="zoom-in" title="Agrandir le texte" aria-label="Agrandir le texte">A+</button>
+      </div>
+      <button class="icon-btn bell" id="bell-btn" aria-label="Notifications" aria-expanded="false">
+        <svg class="ico"><use href="icons.svg#i-bell"></use></svg>
+        <span class="badge" id="bell-count" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="sidebar" id="sidebar" aria-label="Navigation">
+      <div class="sidebar-scroll">
+        <p class="sidebar-title">Espace</p>
+        <div id="nav-main"></div>
+        <p class="sidebar-title">Thèmes</p>
+        <div id="nav-categories" class="chips"></div>
+        <div class="sidebar-foot">
+          <p class="tiny" id="data-dir"></p>
+          <p class="tiny">Open source · MIT</p>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main" id="main" tabindex="-1">
+      <!-- ------------------------------------------------------- catalogue -->
+      <section class="view" id="view-catalog">
+        <div class="hero">
+          <div class="hero-text">
+            <p class="eyebrow">Local + en ligne · sans compte Agora</p>
+            <h1>Un seul endroit pour <span class="grad">toutes tes IA</span>.</h1>
+            <p class="lead">Discute, génère des images, et réunis plusieurs IA autour d'un même projet.
+              Tes clés restent sur ta machine.</p>
+            <div class="hero-actions">
+              <button class="btn primary" id="hero-council"><svg class="ico"><use href="icons.svg#i-council"></use></svg> Lancer un conseil</button>
+              <button class="btn ghost" id="hero-scan"><svg class="ico"><use href="icons.svg#i-radar"></use></svg> Chercher des nouveautés</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <span class="bubble b1"><svg class="ico"><use href="icons.svg#i-chat"></use></svg></span>
+            <span class="bubble b2"><svg class="ico"><use href="icons.svg#i-image"></use></svg></span>
+            <span class="bubble b3"><svg class="ico"><use href="icons.svg#i-council"></use></svg></span>
+            <span class="bubble b4"><svg class="ico"><use href="icons.svg#i-radar"></use></svg></span>
+            <span class="orbit"></span>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2 id="catalog-title">Toutes les IA</h2>
+            <p class="muted" id="catalog-sub">Choisis un thème à gauche, ou cherche par mot-clé.</p>
+          </div>
+          <button class="btn ghost small" id="add-provider"><svg class="ico"><use href="icons.svg#i-plus"></use></svg> Ajouter une IA</button>
+        </div>
+        <div class="grid" id="provider-grid"></div>
+        <p class="empty" id="catalog-empty" hidden>Rien ici pour l'instant. Change de thème ou ajoute une IA avec « ➕ ».</p>
+      </section>
+
+      <!-- ------------------------------------------------------------ chat -->
+      <section class="view" id="view-chat" hidden>
+        <div class="chat-head">
+          <button class="icon-btn" id="chat-back" aria-label="Retour au catalogue"><svg class="ico"><use href="icons.svg#i-arrow-left"></use></svg></button>
+          <span class="avatar" id="chat-avatar">IA</span>
+          <div class="chat-id">
+            <h2 id="chat-name">IA</h2>
+            <p class="muted" id="chat-model"></p>
+          </div>
+          <div class="chat-head-actions">
+            <button class="btn ghost small" id="chat-connect"><svg class="ico"><use href="icons.svg#i-sliders"></use></svg> <span>Réglages</span></button>
+            <button class="btn ghost small" id="chat-clear"><svg class="ico"><use href="icons.svg#i-trash"></use></svg> <span>Effacer</span></button>
+          </div>
+        </div>
+
+        <div id="chat-workspace">
+          <div id="chat-log" class="chat-log" aria-live="polite"></div>
+          <div id="image-gallery" class="gallery" hidden></div>
+          <form class="composer" id="composer">
+            <textarea id="chat-input" rows="1" placeholder="Écris ton message… (Entrée pour envoyer, Maj+Entrée pour une ligne)" aria-label="Message"></textarea>
+            <div class="composer-side">
+              <select id="image-size" class="size-select" hidden aria-label="Taille de l'image">
+                <option value="1024x1024">Carré 1024</option>
+                <option value="1344x768">Paysage 1344×768</option>
+                <option value="768x1344">Portrait 768×1344</option>
+              </select>
+              <button class="btn primary send" id="send-btn" type="submit">Envoyer</button>
+            </div>
+          </form>
+          <p class="hint" id="chat-hint"></p>
+        </div>
+      </section>
+
+      <!-- --------------------------------------------------------- conseil -->
+      <section class="view" id="view-council" hidden>
+        <div class="section-head">
+          <div>
+            <h2><svg class="ico"><use href="icons.svg#i-council"></use></svg> Le Conseil</h2>
+            <p class="muted">Plusieurs IA répondent, se critiquent, puis une synthèse tranche. Le résultat est gardé dans tes projets.</p>
+          </div>
+        </div>
+
+        <div class="council-form card">
+          <p class="label">Qui participe ?</p>
+          <div class="picker" id="council-picker"></div>
+          <div class="council-tools">
+            <button class="btn ghost small" id="pick-all">Tout sélectionner</button>
+            <button class="btn ghost small" id="pick-none">Aucun</button>
+          </div>
+
+          <label class="label" for="council-prompt">La question</label>
+          <textarea id="council-prompt" rows="3" placeholder="Ex. : Aide-moi à écrire le plan d'une application de jardinage, puis critique-le."></textarea>
+
+          <div class="council-options">
+            <label class="check">
+              <input type="checkbox" id="rounds-2">
+              <span>Deuxième tour : les IA lisent les réponses des autres et s'améliorent</span>
+            </label>
+            <label class="select-inline">
+              <span>Président de séance</span>
+              <select id="synthesizer"></select>
+            </label>
+          </div>
+
+          <button class="btn primary big" id="council-run">Lancer le conseil</button>
+          <p class="hint">Astuce : croise une IA locale (Ollama) avec une IA en ligne pour comparer les points de vue.</p>
+        </div>
+
+        <div id="council-results" class="council-results"></div>
+      </section>
+
+      <!-- -------------------------------------------------------- projets -->
+      <section class="view" id="view-projects" hidden>
+        <div class="section-head">
+          <div>
+            <h2><svg class="ico"><use href="icons.svg#i-folder"></use></svg> Projets</h2>
+            <p class="muted">Chaque conseil est archivé ici, prêt à être relu ou exporté en Markdown.</p>
+          </div>
+          <button class="btn ghost small" id="projects-refresh"><svg class="ico"><use href="icons.svg#i-refresh"></use></svg> Rafraîchir</button>
+        </div>
+        <div class="grid" id="projects-list"></div>
+        <p class="empty" id="projects-empty" hidden>Aucun projet encore. Lance ton premier conseil pour en créer un.</p>
+      </section>
+
+      <!-- ------------------------------------------------------ nouveautés -->
+      <section class="view" id="view-news" hidden>
+        <div class="section-head">
+          <div>
+            <h2><svg class="ico"><use href="icons.svg#i-radar"></use></svg> Nouveautés open source</h2>
+            <p class="muted">Agora surveille GitHub et Hugging Face et te prévient quand une nouvelle IA mérite le détour.</p>
+          </div>
+          <button class="btn primary" id="scan-btn">Scanner maintenant</button>
+        </div>
+        <div id="news-body"></div>
+      </section>
+
+      <!-- -------------------------------------------------------- réglages -->
+      <section class="view" id="view-settings" hidden>
+        <div class="section-head">
+          <div>
+            <h2><svg class="ico"><use href="icons.svg#i-sliders"></use></svg> Réglages</h2>
+            <p class="muted">Confort de lecture, veille automatique, données locales.</p>
+          </div>
+        </div>
+        <div id="settings-body" class="settings"></div>
+      </section>
+    </main>
+  </div>
+
+  <aside class="panel" id="notif-panel" hidden aria-label="Notifications">
+    <div class="panel-head">
+      <h3>Notifications</h3>
+      <div>
+        <button class="btn ghost small" id="notif-read-all">Tout lire</button>
+        <button class="icon-btn" id="notif-close" aria-label="Fermer les notifications"><svg class="ico"><use href="icons.svg#i-close"></use></svg></button>
+      </div>
+    </div>
+    <div id="notif-list" class="notif-list"></div>
+  </aside>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-head">
+        <h3 id="modal-title">Titre</h3>
+        <button class="icon-btn" data-close aria-label="Fermer"><svg class="ico"><use href="icons.svg#i-close"></use></svg></button>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div class="loupe" id="loupe" hidden aria-hidden="true"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

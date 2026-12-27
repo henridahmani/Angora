@@ -1,0 +1,17 @@
+services:
+  agora:
+    build: .
+    container_name: agora
+    ports:
+      - "8765:8765"
+    environment:
+      # Fortement conseillé dès que le hub n'est pas uniquement sur ta machine.
+      AGORA_PASSWORD: "${AGORA_PASSWORD:-}"
+      # Optionnel : la veille utilise cette clé pour éviter les limites GitHub.
+      GITHUB_TOKEN: "${GITHUB_TOKEN:-}"
+    volumes:
+      - agora-data:/data
+    restart: unless-stopped
+
+volumes:
+  agora-data:

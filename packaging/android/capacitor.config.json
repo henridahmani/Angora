@@ -1,0 +1,13 @@
+{
+  "appId": "org.agora.hub",
+  "appName": "Agora",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true,
+    "allowNavigation": ["*"]
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
