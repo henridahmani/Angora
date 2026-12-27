@@ -45,6 +45,15 @@ binaire. L'entrée du binaire est `packaging/windows/entry.py`.
 - Tests : pas de mock de notre propre code ; les frontières HTTP sont simulées avec
   `httpx.MockTransport`, ce qui exerce les vrais connecteurs.
 
+## Publication
+
+Dépôt : https://github.com/henridahmani/Angora (branche `main`). Pousser un tag
+`v*` déclenche `.github/workflows/build.yml`, qui produit `Agora-Windows.zip`
+(PyInstaller) et l'APK Capacitor ; les deux sont ensuite attachés à la release
+GitHub avec `Agora-<version>.zip` (source + bundle Git). Le job Android copie
+`packaging/android/resources/android/` dans le projet généré — sans cette étape
+l'APK sort avec les icônes par défaut de Capacitor.
+
 ## Architecture express
 
 - `store.py` : `state.json` + `secrets.json` (0600) dans `AGORA_HOME` (défaut :
