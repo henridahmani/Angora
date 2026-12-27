@@ -278,6 +278,10 @@ def main() -> None:
     base.resize((32, 32), Image.LANCZOS).save(WEB / "favicon-32.png")
     icon(maskable=True).save(WEB / "icon-maskable-512.png")
 
+    www = ROOT / "packaging" / "android" / "www"
+    www.mkdir(parents=True, exist_ok=True)
+    (www / "icon.svg").write_text(SVG, encoding="utf-8")
+
     base.save(
         WINDOWS / "agora.ico",
         sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
