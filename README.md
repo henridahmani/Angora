@@ -16,6 +16,16 @@ répondent, se critiquent, puis une synthèse tranche.
 Tout est local : tes clés API ne quittent jamais ta machine, et aucune donnée n'est
 envoyée à un serveur Agora (il n'y en a pas).
 
+## Télécharger
+
+| Pour | Fichier | Comment |
+| --- | --- | --- |
+| **Windows 10/11** | **[Agora.exe](https://github.com/henridahmani/Angora/releases/latest/download/Agora.exe)** (17 Mo) | Double-clic, rien à installer. Si Windows affiche « Windows a protégé votre PC » : *Informations complémentaires* → *Exécuter quand même* (l'exécutable n'est pas signé). |
+| **Android 8+** | **[Agora.apk](https://github.com/henridahmani/Angora/releases/latest/download/Agora.apk)** (4 Mo) | Ouvre le lien depuis le téléphone, autorise l'installation de sources inconnues. L'app demande ensuite l'adresse de ton hub. |
+
+La page [Releases](https://github.com/henridahmani/Angora/releases/latest) propose aussi
+`Agora-Windows.zip` (exe + notice + licence) et l'archive complète du projet.
+
 ---
 
 ## Ce qu'Agora fait
