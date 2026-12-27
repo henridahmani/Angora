@@ -806,8 +806,11 @@ function renderSettings() {
       <div class="control"><span class="tag">mode 600</span></div>
     </div>
     <div class="setting-row">
-      <div><h3>À propos</h3><p>Agora ${esc(state.meta?.version || '')} · open source MIT · aucune télémétrie.</p></div>
-      <div class="control"><a class="btn ghost small" href="https://github.com/agora-ai-hub/agora" target="_blank" rel="noopener">Code source</a></div>
+      <div class="about-brand">
+        <img class="about-logo" src="icon.svg" alt="" width="44" height="44">
+        <div><h3>À propos</h3><p>Agora ${esc(state.meta?.version || '')} · open source MIT · aucune télémétrie.</p></div>
+      </div>
+      <div class="control"><a class="btn ghost small" href="https://github.com/henridahmani/agora" target="_blank" rel="noopener">Code source</a></div>
     </div>`;
 
   $('#setting-theme').addEventListener('change', (event) => {

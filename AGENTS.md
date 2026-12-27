@@ -13,11 +13,21 @@ python -m pip install -e ".[dev]"   # dépendances + tests
 pytest -q                           # suite complète, sans réseau
 agora                               # lance le hub (port 8765, navigateur ouvert)
 agora --host 0.0.0.0 --no-browser   # accessible en LAN / serveur
-make zip                            # archive source dans release/
+make brand                          # régénère le logo (SVG, PNG, ICO, icônes Android)
+make release                        # archive unique dans release/Agora-<version>.zip
 ```
 
 Build Windows (spéc PyInstaller) : `packaging/windows/agora.spec` + `build_windows.ps1`.
-Build Android (Capacitor) : `packaging/android/build_android.sh`.
+Build Android (Capacitor) : `packaging/android/build_android.sh` (injecte les icônes et
+l'écran de démarrage depuis `packaging/android/resources/android/`).
+
+## Marque
+
+Le logo (un « A » dont les jambes convergent) est défini une seule fois dans
+`packaging/brand/make_brand.py` : géométrie en constantes en haut du fichier, écriture SVG
+pour le navigateur, redessin Pillow pour les PNG/ICO. Toute retouche passe par ce script
+(`make brand`), jamais à la main dans les fichiers générés. `icon.svg` sert de favicon,
+`docs/logo.png` de bannière README, `packaging/windows/agora.ico` d'icône d'exe.
 Ne pas lancer PyInstaller depuis `agora/__main__.py` : les imports relatifs cassent le
 binaire. L'entrée du binaire est `packaging/windows/entry.py`.
 

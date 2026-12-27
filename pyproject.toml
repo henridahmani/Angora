@@ -26,7 +26,7 @@ build = ["pyinstaller>=6"]
 agora = "agora.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/agora-ai-hub/agora"
+Homepage = "https://github.com/henridahmani/agora"
 
 [tool.setuptools.packages.find]
 include = ["agora*"]

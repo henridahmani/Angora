@@ -2,7 +2,7 @@
    Les appels /api/ ne sont jamais mis en cache : les réponses des IA doivent
    toujours être fraîches. */
 
-const CACHE = 'agora-shell-v2';
+const CACHE = 'agora-shell-v3';
 const SHELL = [
   './',
   './index.html',

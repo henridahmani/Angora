@@ -14,3 +14,6 @@ android/app/build/
 release/
 packaging/android/android/
 packaging/android/.gradle/
+
+# notes locales (non versionnées)
+Application_*.txt
