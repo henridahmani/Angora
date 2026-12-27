@@ -1,5 +1,10 @@
 FROM python:3.13-slim
 
+LABEL org.opencontainers.image.title="Agora" \
+      org.opencontainers.image.description="Hub open source pour réunir toutes tes IA, en local et en ligne" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.source="https://github.com/henridahmani/agora"
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \

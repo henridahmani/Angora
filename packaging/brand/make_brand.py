@@ -18,6 +18,23 @@ WEB = ROOT / "agora" / "web"
 DOCS = ROOT / "docs"
 WINDOWS = ROOT / "packaging" / "windows"
 ANDROID = ROOT / "packaging" / "android" / "resources"
+ANDROID_RES = ANDROID / "android"
+
+ICON_DENSITIES = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
+FOREGROUND_DENSITIES = {"mdpi": 108, "hdpi": 162, "xhdpi": 216, "xxhdpi": 324, "xxxhdpi": 432}
+SPLASHES = {
+    "drawable/splash.png": (480, 320),
+    "drawable-land-mdpi/splash.png": (480, 320),
+    "drawable-land-hdpi/splash.png": (800, 480),
+    "drawable-land-xhdpi/splash.png": (1280, 720),
+    "drawable-land-xxhdpi/splash.png": (1600, 960),
+    "drawable-land-xxxhdpi/splash.png": (1920, 1280),
+    "drawable-port-mdpi/splash.png": (320, 480),
+    "drawable-port-hdpi/splash.png": (480, 800),
+    "drawable-port-xhdpi/splash.png": (720, 1280),
+    "drawable-port-xxhdpi/splash.png": (960, 1600),
+    "drawable-port-xxxhdpi/splash.png": (1280, 1920),
+}
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 
 FINAL = 512
@@ -206,6 +223,50 @@ def lockup(scale: int = 2) -> Image.Image:
     return canvas.resize((width, height), Image.LANCZOS)
 
 
+def round_icon(size: int) -> Image.Image:
+    square = icon().resize((size * 4, size * 4), Image.LANCZOS)
+    mask = Image.new("L", square.size, 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, square.size[0] - 1, square.size[1] - 1), fill=255)
+    square.putalpha(Image.composite(square.getchannel("A"), Image.new("L", square.size, 0), mask))
+    return square.resize((size, size), Image.LANCZOS)
+
+
+def foreground(size: int) -> Image.Image:
+    """Calque adaptatif Android : le A seul, sur fond transparent."""
+    layer = mark_layer(scale=0.58, size=size * 4)
+    return layer.resize((size, size), Image.LANCZOS)
+
+
+def splash(width: int, height: int) -> Image.Image:
+    canvas = Image.new("RGBA", (width * 2, height * 2), INK + (255,))
+    size = int(min(width, height) * 0.42) * 2
+    canvas.alpha_composite(icon().resize((size, size), Image.LANCZOS), ((width * 2 - size) // 2, (height * 2 - size) // 2))
+    return canvas.resize((width, height), Image.LANCZOS)
+
+
+def android_assets() -> None:
+    for density, size in ICON_DENSITIES.items():
+        folder = ANDROID_RES / f"mipmap-{density}"
+        folder.mkdir(parents=True, exist_ok=True)
+        icon().resize((size, size), Image.LANCZOS).save(folder / "ic_launcher.png")
+        round_icon(size).save(folder / "ic_launcher_round.png")
+    for density, size in FOREGROUND_DENSITIES.items():
+        folder = ANDROID_RES / f"mipmap-{density}"
+        folder.mkdir(parents=True, exist_ok=True)
+        foreground(size).save(folder / "ic_launcher_foreground.png")
+    values = ANDROID_RES / "values"
+    values.mkdir(parents=True, exist_ok=True)
+    (values / "ic_launcher_background.xml").write_text(
+        '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+        '    <color name="ic_launcher_background">#6D5BF0</color>\n</resources>\n',
+        encoding="utf-8",
+    )
+    for name, (width, height) in SPLASHES.items():
+        target = ANDROID_RES / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        splash(width, height).save(target)
+
+
 def main() -> None:
     for folder in (WEB, DOCS, WINDOWS, ANDROID):
         folder.mkdir(parents=True, exist_ok=True)
@@ -222,6 +283,7 @@ def main() -> None:
         sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
     )
     base.resize((512, 512), Image.LANCZOS).save(ANDROID / "icon.png")
+    android_assets()
 
     (DOCS / "logo.svg").write_text(LOCKUP_SVG, encoding="utf-8")
     lockup().save(DOCS / "logo.png")

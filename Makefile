@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: install run test docker-build docker-run zip clean
+.PHONY: brand install run test docker-build docker-run release clean
 
 brand: ## Régénère le logo (SVG, PNG, ICO)
 	$(PYTHON) packaging/brand/make_brand.py
@@ -20,10 +20,9 @@ docker-build:
 docker-run:
 	docker run --rm -p 8765:8765 -e AGORA_PASSWORD="$${AGORA_PASSWORD:-}" -v agora-data:/data agora:latest
 
-# Archive du code source, prete a partager
-zip:
-	mkdir -p release
-	git archive --format=zip --prefix=agora-1.0.0/ -o release/agora-1.0.0-source.zip HEAD
+# Archive unique prete a partager : code + visuels + packaging + historique Git
+release:
+	$(PY) tools/make_release.py
 
 clean:
 	rm -rf build dist .pytest_cache

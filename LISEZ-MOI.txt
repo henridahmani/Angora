@@ -1,0 +1,75 @@
+AGORA — les IA réunies
+======================
+
+Un seul endroit pour toutes tes IA : celles qui tournent chez toi (Ollama,
+LM Studio, llama.cpp) et celles en ligne (ChatGPT, Claude, Gemini, Mistral…).
+Tu peux faire répondre plusieurs IA à la même question : elles se critiquent,
+puis une synthèse tranche le débat.
+
+Tout est dans ce dossier. Rien à télécharger ailleurs.
+
+
+DÉMARRER TOUT DE SUITE
+----------------------
+
+Windows
+  1. Double-clique sur  Demarrer-Agora.bat
+     (ou, pour une vraie application .exe sans Python :
+      clic droit sur packaging\windows\build_windows.ps1 > Executer avec PowerShell)
+
+macOS / Linux
+  1. Double-clique sur  demarrer-agora.sh
+     (ou dans un terminal : ./demarrer-agora.sh)
+
+L'interface s'ouvre dans ton navigateur sur http://127.0.0.1:8765
+Ton navigateur peut aussi l'installer comme application (icône « Installer »
+dans la barre d'adresse) : Agora fonctionne alors en plein écran, hors ligne.
+
+
+SUR TON TÉLÉPHONE (ANDROID)
+---------------------------
+
+Une app Android est prête à être compilée :
+  packaging/android/build_android.sh
+Elle contient déjà l'icône et l'écran de démarrage d'Agora. Prérequis :
+Node 20+, JDK 21 et le SDK Android. Renseigne ensuite l'adresse de ton
+ordinateur dans l'app (Agora écoute sur ton réseau local avec --host 0.0.0.0).
+
+
+CONNECTER UNE IA
+----------------
+
+- En local : lance « ollama serve », puis dans Agora ouvre la fiche Ollama.
+  Aucune clé, aucune connexion internet.
+- En ligne : clique sur « Connecter » sur une fiche et colle ta clé API.
+  Elle est stockée dans ton dossier de données, lisible par toi seul (0600),
+  et ne part jamais ailleurs qu'auprès du fournisseur choisi.
+
+
+OÙ SONT LES CHOSES
+------------------
+
+agora/                     le serveur et l'interface
+  web/                     page, styles, script, logo (icon.svg)
+  api.py                   les routes (santé, catalogue, chat, conseil, veille)
+  connectors.py            la plomberie vers Ollama, LM Studio, OpenAI…
+  council.py               la logique du conseil et de la synthèse
+  updates.py               la veille GitHub + Hugging Face
+packaging/windows/         construction de l'exécutable Windows (.ico inclus)
+packaging/android/         construction de l'APK (icônes et splash inclus)
+packaging/brand/           le générateur du logo (make_brand.py)
+docs/logo.png              la bannière du projet
+tests/                     60 tests, hors ligne
+historique/                tout l'historique Git (git clone historique/agora-1.0.0.bundle)
+
+
+COMMANDES UTILES
+----------------
+
+  python -m agora                  lancer
+  python -m pytest -q              vérifier que tout fonctionne (60 tests)
+  make brand                       redessiner le logo
+  make release                     reconstruire cette archive
+  docker compose up --build        lancer en Docker (mot de passe optionnel)
+
+Licence MIT. Aucune télémétrie, aucun compte Agora, aucun serveur central.

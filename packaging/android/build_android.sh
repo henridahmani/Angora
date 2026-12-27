@@ -1,23 +1,33 @@
 #!/usr/bin/env bash
-# Construit un APK de debug pour Android.
-# Prérequis : Node 20+, JDK 21, Android SDK (ANDROID_HOME), Gradle fourni par Capacitor.
+# Construit l'APK Android d'Agora (icônes et écran de démarrage inclus).
+# Prérequis : Node 20+, JDK 21, Android SDK (ANDROID_HOME).
 set -euo pipefail
 
 cd "$(dirname "$0")"
 ROOT="$(cd ../.. && pwd)"
+RES="android/app/src/main/res"
 
-echo "1/4 - Dépendances JavaScript"
-npm install
+echo "1/5 - Dépendances JavaScript"
+npm install --no-audit --no-fund
 
-echo "2/4 - Projet Android (une seule fois)"
+echo "2/5 - Projet Android (une seule fois)"
 if [ ! -d "android" ]; then
   npx cap add android
 fi
 
-echo "3/4 - Synchronisation de l'interface"
+echo "3/5 - Synchronisation de l'interface"
 npx cap sync android
 
-echo "4/4 - Compilation de l'APK"
+echo "4/5 - Icônes, icône adaptative et écran de démarrage"
+if [ -d "resources/android" ]; then
+  for source in resources/android/*/; do
+    name="$(basename "$source")"
+    mkdir -p "$RES/$name"
+    cp -Rf "$source." "$RES/$name/"
+  done
+fi
+
+echo "5/5 - Compilation de l'APK"
 (
   cd android
   chmod +x ./gradlew
