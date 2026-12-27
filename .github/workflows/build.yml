@@ -47,6 +47,10 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: android-actions/setup-android@v3
+        with:
+          # « tools » n'existe plus dans le dépôt Android ; les plateformes et
+          # build-tools sont déjà présents sur l'image ubuntu-latest.
+          packages: platform-tools
       - name: Préparer Capacitor
         working-directory: packaging/android
         run: |
