@@ -2,6 +2,9 @@ PY ?= python
 
 .PHONY: install run test docker-build docker-run zip clean
 
+brand: ## Régénère le logo (SVG, PNG, ICO)
+	$(PYTHON) packaging/brand/make_brand.py
+
 install:
 	$(PY) -m pip install -e ".[dev]"
 

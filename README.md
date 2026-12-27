@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.png" alt="Agora — les IA réunies" width="600">
+</p>
+
 # Agora — les IA réunies
 
 Agora est un hub **open source** qui rassemble tes intelligences artificielles au même
